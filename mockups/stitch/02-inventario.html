@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockup 02 — Inventario y Catálogo | TechStock Pro</title>
+  <style>
+    :root {
+      --primary: #1e40af; --bg: #f8fafc; --surface: #ffffff;
+      --border: #e2e8f0; --text: #0f172a; --muted: #64748b;
+      --success: #15803d; --success-bg: #dcfce7;
+      --warning: #b45309; --warning-bg: #fef3c7;
+      --danger: #b91c1c; --danger-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+    aside { width: 240px; background: #0f172a; color: #f8fafc; padding: 24px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .brand { font-size: 18px; font-weight: 700; margin-bottom: 24px; padding: 0 12px; color: #60a5fa; }
+    nav a { display: block; padding: 10px 12px; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a.active { background: var(--primary); color: #ffffff; }
+    main { flex: 1; padding: 28px; max-width: 1200px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 24px; font-weight: 700; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; background: var(--surface); padding: 14px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 18px; }
+    input, select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+    .chip { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .chip.active-danger { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; }
+    .chip.active-warn { background: var(--warning-bg); color: var(--warning); border-color: #fcd34d; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 780px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f1f5f9; color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .sku { font-family: ui-monospace, monospace; font-size: 13px; color: var(--muted); }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">TechStock Pro</div>
+    <nav>
+      <a href="01-dashboard.html">Tablero de Cierre</a>
+      <a class="active" href="02-inventario.html">Inventario y Catálogo</a>
+      <a href="03-proveedores-ordenes.html">Proveedores y Órdenes</a>
+    </nav>
+  </aside>
+  <main>
+    <header>
+      <h1>Inventario y Catálogo Tecnológico</h1>
+      <button class="btn">+ Nuevo Producto</button>
+    </header>
+
+    <div class="toolbar">
+      <input type="text" placeholder="Buscar por SKU, nombre o marca..." style="flex: 1; min-width: 220px;" />
+      <select>
+        <option>Todas las categorías</option>
+        <option>Portátiles</option>
+        <option>Computadores</option>
+        <option>Servidores y UPS</option>
+        <option>Componentes</option>
+        <option>Software</option>
+      </select>
+      <button class="chip active-danger">Solo Críticos (6)</button>
+      <button class="chip active-warn">&gt; 90 días (4)</button>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>SKU</th><th>Producto</th><th>Categoría</th><th class="num">Costo</th>
+            <th class="num">Stock (Act / Mín / Ideal)</th><th class="num">Días</th><th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="sku">LAP-DEL-001</td>
+            <td><strong>Dell Latitude 5440 i7</strong><br><span style="color:var(--muted);font-size:12px;">Dell</span></td>
+            <td>Portátiles</td>
+            <td class="num">$920.00</td>
+            <td class="num"><strong>2</strong> / 5 / 12</td>
+            <td class="num">18 d</td>
+            <td><span class="badge badge-danger">Crítico</span></td>
+          </tr>
+          <tr>
+            <td class="sku">UPS-APC-004</td>
+            <td><strong>APC Smart-UPS 1500VA</strong><br><span style="color:var(--muted);font-size:12px;">APC</span></td>
+            <td>Servidores y UPS</td>
+            <td class="num">$410.00</td>
+            <td class="num"><strong>6</strong> / 3 / 8</td>
+            <td class="num">112 d</td>
+            <td><span class="badge badge-warning">Baja rotación (&gt;90d)</span></td>
+          </tr>
+          <tr>
+            <td class="sku">CMP-KIN-009</td>
+            <td><strong>SSD NVMe Kingston 1TB</strong><br><span style="color:var(--muted);font-size:12px;">Kingston</span></td>
+            <td>Componentes</td>
+            <td class="num">$62.00</td>
+            <td class="num"><strong>28</strong> / 10 / 30</td>
+            <td class="num">24 d</td>
+            <td><span class="badge badge-success">Saludable</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

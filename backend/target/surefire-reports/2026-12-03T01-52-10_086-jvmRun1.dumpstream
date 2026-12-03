@@ -1,0 +1,15 @@
+# Created at 2026-12-03T01:52:13.236
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '#'.
+
+# Created at 2026-12-03T01:52:13.238
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '# There is insufficient memory for the Java Runtime Environment to continue.'.
+
+# Created at 2026-12-03T01:52:13.239
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '# Native memory allocation (malloc) failed to allocate 397248 bytes for Chunk::new'.
+
+# Created at 2026-12-03T01:52:13.240
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '# An error report file with more information is saved as:'.
+
+# Created at 2026-12-03T01:52:13.255
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '# C:\Users\User\Documents\GitHub\lab4-fsi\backend\hs_err_pid23724.log'.
+

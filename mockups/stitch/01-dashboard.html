@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockup 01 — Tablero de Cierre Mensual | TechStock Pro</title>
+  <style>
+    :root {
+      --primary: #1e40af; --bg: #f8fafc; --surface: #ffffff;
+      --border: #e2e8f0; --text: #0f172a; --muted: #64748b;
+      --success: #15803d; --success-bg: #dcfce7;
+      --warning: #b45309; --warning-bg: #fef3c7;
+      --danger: #b91c1c; --danger-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+    aside { width: 240px; background: #0f172a; color: #f8fafc; padding: 24px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .brand { font-size: 18px; font-weight: 700; margin-bottom: 24px; padding: 0 12px; color: #60a5fa; }
+    nav a { display: block; padding: 10px 12px; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a.active { background: var(--primary); color: #ffffff; }
+    main { flex: 1; padding: 28px; max-width: 1200px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 24px; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; display: inline-block; }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .kpi-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .kpi-value { font-size: 26px; font-weight: 700; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+    .kpi-note { font-size: 12px; color: var(--muted); }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    h2 { font-size: 16px; font-weight: 600; margin-bottom: 14px; }
+    .alert-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .alert-row:last-child { border-bottom: none; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">TechStock Pro</div>
+    <nav>
+      <a class="active" href="01-dashboard.html">Tablero de Cierre</a>
+      <a href="02-inventario.html">Inventario y Catálogo</a>
+      <a href="03-proveedores-ordenes.html">Proveedores y Órdenes</a>
+    </nav>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <h1>Tablero de Cierre Mensual y Salud Financiera</h1>
+        <p class="subtitle">Periodo de cierre: Diciembre 2026 · Vista ejecutiva de liquidez e inventario</p>
+      </div>
+      <span class="badge badge-success">Capacidad de Reorden Positiva</span>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Ingresos del Mes</div>
+        <div class="kpi-value">$48,500.00</div>
+        <div class="kpi-note">Ventas consolidadas del periodo</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Compromisos de Pago</div>
+        <div class="kpi-value">$29,200.00</div>
+        <div class="kpi-note">Facturas y órdenes pendientes</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Capacidad de Reorden</div>
+        <div class="kpi-value" style="color: var(--success);">$19,300.00</div>
+        <div class="kpi-note">Flujo disponible para nuevos pedidos</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Capital Inmovilizado</div>
+        <div class="kpi-value">$64,850.00</div>
+        <div class="kpi-note">Valor total en bodega (costo)</div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h2>Alertas de Inventario para Cierre</h2>
+        <div class="alert-row">
+          <div>
+            <strong>Productos en Stock Crítico</strong>
+            <div class="subtitle">Stock actual menor o igual al mínimo</div>
+          </div>
+          <span class="badge badge-danger">6 productos</span>
+        </div>
+        <div class="alert-row">
+          <div>
+            <strong>Baja Rotación (&gt; 90 días)</strong>
+            <div class="subtitle">Capital estancado con riesgo de obsolescencia</div>
+          </div>
+          <span class="badge badge-warning">4 productos ($11,400)</span>
+        </div>
+        <div class="alert-row">
+          <div>
+            <strong>Órdenes Sugeridas Listas</strong>
+            <div class="subtitle">Calculadas según déficit y rotación</div>
+          </div>
+          <a class="btn" href="03-proveedores-ordenes.html">Revisar Órdenes</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Capital Inmovilizado por Categoría</h2>
+        <table>
+          <thead>
+            <tr><th>Categoría</th><th class="num">Unidades</th><th class="num">Valor Costo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Portátiles</td><td class="num">24</td><td class="num">$22,800.00</td></tr>
+            <tr><td>Servidores y UPS</td><td class="num">11</td><td class="num">$19,450.00</td></tr>
+            <tr><td>Componentes</td><td class="num">65</td><td class="num">$12,100.00</td></tr>
+            <tr><td>Software y Accesorios</td><td class="num">92</td><td class="num">$10,500.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

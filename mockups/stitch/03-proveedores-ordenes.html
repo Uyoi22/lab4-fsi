@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockup 03 — Proveedores y Órdenes Sugeridas | TechStock Pro</title>
+  <style>
+    :root {
+      --primary: #1e40af; --bg: #f8fafc; --surface: #ffffff;
+      --border: #e2e8f0; --text: #0f172a; --muted: #64748b;
+      --success: #15803d; --success-bg: #dcfce7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+    aside { width: 240px; background: #0f172a; color: #f8fafc; padding: 24px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .brand { font-size: 18px; font-weight: 700; margin-bottom: 24px; padding: 0 12px; color: #60a5fa; }
+    nav a { display: block; padding: 10px 12px; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a.active { background: var(--primary); color: #ffffff; }
+    main { flex: 1; padding: 28px; max-width: 1200px; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    h2 { font-size: 17px; font-weight: 600; margin-bottom: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 24px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 700px; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .badge-ok { background: var(--success-bg); color: var(--success); padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">TechStock Pro</div>
+    <nav>
+      <a href="01-dashboard.html">Tablero de Cierre</a>
+      <a href="02-inventario.html">Inventario y Catálogo</a>
+      <a class="active" href="03-proveedores-ordenes.html">Proveedores y Órdenes</a>
+    </nav>
+  </aside>
+  <main>
+    <h1>Proveedores y Órdenes de Compra Sugeridas</h1>
+    <p class="subtitle">Capacidad de reorden disponible: <strong>$19,300.00</strong> · Recomendaciones basadas en déficit y rotación</p>
+
+    <div class="card">
+      <h2>Órdenes de Compra Sugeridas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th><th>Proveedor Sugerido</th><th class="num">Stock Act / Ideal</th>
+            <th class="num">Cant. Sugerida</th><th class="num">Costo Total</th><th>Viabilidad Caja</th><th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Dell Latitude 5440 i7</strong></td>
+            <td>TechDist Mayorista (3 días)</td>
+            <td class="num">2 / 12</td>
+            <td class="num"><strong>10</strong></td>
+            <td class="num">$9,200.00</td>
+            <td><span class="badge-ok">Dentro de capacidad</span></td>
+            <td><button class="btn">Aprobar Orden</button></td>
+          </tr>
+          <tr>
+            <td><strong>Licencia Microsoft 365 Business</strong></td>
+            <td>CloudSoft Partner (1 día)</td>
+            <td class="num">4 / 20</td>
+            <td class="num"><strong>16</strong></td>
+            <td class="num">$1,920.00</td>
+            <td><span class="badge-ok">Dentro de capacidad</span></td>
+            <td><button class="btn">Aprobar Orden</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Directorio y Comparación de Proveedores</h2>
+      <table>
+        <thead>
+          <tr><th>Proveedor</th><th>Contacto</th><th class="num">Entrega (días)</th><th>Condición de Pago</th><th class="num">Calificación</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TechDist Mayorista</td><td>compras@techdist.com</td><td class="num">3</td><td>Crédito 30 días</td><td class="num">4.8 / 5</td></tr>
+          <tr><td>Andes Hardware S.A.</td><td>ventas@andeshw.com</td><td class="num">5</td><td>Contado / 15 días</td><td class="num">4.5 / 5</td></tr>
+          <tr><td>CloudSoft Partner</td><td>licencias@cloudsoft.co</td><td class="num">1</td><td>Crédito 15 días</td><td class="num">4.9 / 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
